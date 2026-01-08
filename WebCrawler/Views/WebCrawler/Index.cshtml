@@ -1,0 +1,854 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Web Crawler</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --primary-red: #dc3545;
+            --primary-red-dark: #c82333;
+            --primary-red-light: #e34756;
+            --gradient-red: linear-gradient(135deg, #dc3545 0%, #bd2130 100%);
+            --gradient-red-light: linear-gradient(135deg, #e34756 0%, #dc3545 100%);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .crawler-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(220, 53, 69, 0.15);
+            overflow: hidden;
+            border: 1px solid rgba(220, 53, 69, 0.1);
+        }
+
+        .card-header-custom {
+            background: var(--gradient-red);
+            color: white;
+            padding: 2rem;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite linear;
+        }
+
+        @@keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+
+        .btn-crawl {
+            background: var(--gradient-red);
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .btn-crawl:hover:not(:disabled) {
+            background: var(--gradient-red-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 53, 69, 0.3);
+        }
+
+        .btn-crawl:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.1);
+            transition: transform 0.3s;
+            border: 1px solid rgba(220, 53, 69, 0.1);
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(220, 53, 69, 0.2);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-red);
+            color: white;
+        }
+
+        .result-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.1);
+        }
+
+        .result-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .result-item:hover {
+            border-color: var(--primary-red-light);
+            box-shadow: 0 5px 20px rgba(220, 53, 69, 0.1);
+        }
+
+        .result-item.error {
+            border-color: #dc3545;
+            background: linear-gradient(to right, #fff, #fff8f8);
+        }
+
+        .badge-depth {
+            background: var(--gradient-red);
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .badge-status {
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading-spinner.active {
+            display: block;
+        }
+
+        .progress-container {
+            display: none;
+            margin-top: 1rem;
+        }
+
+        .progress-container.active {
+            display: block;
+        }
+
+        .progress-bar {
+            background: var(--gradient-red);
+        }
+
+        .detail-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+
+        .detail-section h6 {
+            color: var(--primary-red);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .links-grid, .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .link-item {
+            padding: 0.75rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            word-break: break-all;
+            transition: all 0.2s;
+            border: 1px solid #e9ecef;
+        }
+
+        .link-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .link-item a {
+            color: var(--primary-red);
+            text-decoration: none;
+            display: block;
+        }
+
+        .link-item a:hover {
+            text-decoration: underline;
+            color: var(--primary-red-dark);
+        }
+
+        .image-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+        .image-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-info {
+            padding: 0.75rem;
+            font-size: 0.85rem;
+            color: #6c757d;
+            word-break: break-all;
+        }
+
+        .image-info a {
+            color: var(--primary-red);
+            text-decoration: none;
+        }
+
+        .image-info a:hover {
+            text-decoration: underline;
+        }
+
+        .metadata-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .metadata-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .metadata-key {
+            font-weight: 600;
+            color: var(--primary-red);
+            margin-bottom: 0.25rem;
+        }
+
+        .metadata-value {
+            color: #6c757d;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        .expand-btn {
+            background: none;
+            border: none;
+            color: var(--primary-red);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .expand-btn:hover {
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid rgba(220, 53, 69, 0.2);
+        }
+
+        .section-header h4 {
+            margin: 0;
+            color: var(--primary-red);
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container main-container">
+        <div class="crawler-card">
+            <div class="card-header-custom">
+                <h1 class="mb-2"><i class="bi bi-globe-americas"></i> Advanced Web Crawler</h1>
+                <p class="mb-0 opacity-75">Extract and analyze websites with intelligent crawling</p>
+            </div>
+
+            <div class="card-body p-4">
+                <!-- Crawl Form -->
+                <form id="crawlForm">
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Target URL</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-link-45deg"></i></span>
+                                <input type="url" class="form-control" id="startUrl"
+                                       placeholder="https://example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Max Depth</label>
+                            <select class="form-select" id="maxDepth">
+                                <option value="1">1 Level</option>
+                                <option value="2">2 Levels</option>
+                                <option value="3" selected>3 Levels</option>
+                                <option value="4">4 Levels</option>
+                                <option value="5">5 Levels</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Max Pages</label>
+                            <select class="form-select" id="maxPages">
+                                <option value="10">10 Pages</option>
+                                <option value="25">25 Pages</option>
+                                <option value="50" selected>50 Pages</option>
+                                <option value="100">100 Pages</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Extract Options</label>
+                            <div class="d-flex gap-3 mt-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="extractLinks" checked>
+                                    <label class="form-check-label" for="extractLinks">Links</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="extractImages" checked>
+                                    <label class="form-check-label" for="extractImages">Images</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="extractMetadata" checked>
+                                    <label class="form-check-label" for="extractMetadata">Metadata</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 text-center mt-3">
+                            <button type="submit" class="btn btn-crawl btn-lg" id="crawlBtn">
+                                <i class="bi bi-search"></i> Start Crawling
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Progress Bar -->
+                <div class="progress-container mt-4" id="progressContainer">
+                    <div class="progress" style="height: 25px; border-radius: 10px;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated"
+                             role="progressbar" id="progressBar" style="width: 0%">
+                            0%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div class="loading-spinner" id="loadingSpinner">
+                    <div class="spinner-border" style="color: var(--primary-red); width: 3rem; height: 3rem;" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3 text-muted">Crawling in progress...</p>
+                </div>
+
+                <!-- Statistics -->
+                <div id="statsContainer" style="display: none;">
+                    <div class="row g-3 mt-4">
+                        <div class="col-md-3">
+                            <div class="stats-card text-center fade-in">
+                                <div class="stat-icon">
+                                    <i class="bi bi-check-circle"></i>
+                                </div>
+                                <h3 class="mb-0" id="successCount">0</h3>
+                                <p class="text-muted mb-0">Successful</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card text-center fade-in">
+                                <div class="stat-icon">
+                                    <i class="bi bi-x-circle"></i>
+                                </div>
+                                <h3 class="mb-0" id="failedCount">0</h3>
+                                <p class="text-muted mb-0">Failed</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card text-center fade-in">
+                                <div class="stat-icon">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                </div>
+                                <h3 class="mb-0" id="totalCount">0</h3>
+                                <p class="text-muted mb-0">Total Pages</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card text-center fade-in">
+                                <div class="stat-icon">
+                                    <i class="bi bi-clock"></i>
+                                </div>
+                                <h3 class="mb-0" id="duration">0s</h3>
+                                <p class="text-muted mb-0">Duration</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Container -->
+                <div id="resultsContainer" style="display: none; margin-top: 2rem;">
+                    <div class="section-header">
+                        <h4><i class="bi bi-list-ul"></i> Crawled Pages</h4>
+                        <div class="controls">
+                            <button class="btn btn-sm btn-outline-danger" id="expandAllBtn">
+                                <i class="bi bi-arrows-expand"></i> Expand All
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" id="collapseAllBtn">
+                                <i class="bi bi-arrows-collapse"></i> Collapse All
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Search Filter -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input type="text" class="form-control" id="searchFilter" placeholder="Search pages...">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="statusFilter">
+                                <option value="all">All Status</option>
+                                <option value="success">Success Only</option>
+                                <option value="error">Errors Only</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="depthFilter">
+                                <option value="all">All Depths</option>
+                                <option value="0">Depth 0</option>
+                                <option value="1">Depth 1</option>
+                                <option value="2">Depth 2</option>
+                                <option value="3">Depth 3</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Results List -->
+                    <div id="resultsList" class="result-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global state
+        let currentResults = [];
+        let allDetailsExpanded = false;
+
+        document.getElementById('crawlForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const crawlBtn = document.getElementById('crawlBtn');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const progressContainer = document.getElementById('progressContainer');
+            const statsContainer = document.getElementById('statsContainer');
+            const resultsContainer = document.getElementById('resultsContainer');
+
+            // Disable button and show loading
+            crawlBtn.disabled = true;
+            loadingSpinner.classList.add('active');
+            progressContainer.classList.add('active');
+            statsContainer.style.display = 'none';
+            resultsContainer.style.display = 'none';
+
+            // Reset progress bar
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0%';
+
+            // Prepare request
+            const request = {
+                startUrl: document.getElementById('startUrl').value,
+                maxDepth: parseInt(document.getElementById('maxDepth').value),
+                maxPages: parseInt(document.getElementById('maxPages').value),
+                extractLinks: document.getElementById('extractLinks').checked,
+                extractImages: document.getElementById('extractImages').checked,
+                extractMetadata: document.getElementById('extractMetadata').checked
+            };
+
+            try {
+                const response = await fetch('/WebCrawler/Crawl', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(request)
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || 'Crawl failed');
+                }
+
+                const result = await response.json();
+                displayResults(result);
+
+                // Simulate progress updates (replace with actual progress updates if available)
+                simulateProgress();
+
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                crawlBtn.disabled = false;
+                loadingSpinner.classList.remove('active');
+                progressContainer.classList.remove('active');
+            }
+        });
+
+        function simulateProgress() {
+            const progressBar = document.getElementById('progressBar');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 10;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                }
+                progressBar.style.width = progress + '%';
+                progressBar.textContent = Math.round(progress) + '%';
+            }, 200);
+        }
+
+        function displayResults(job) {
+            currentResults = job.results || [];
+            
+            const statsContainer = document.getElementById('statsContainer');
+            const resultsContainer = document.getElementById('resultsContainer');
+
+            // Update statistics
+            document.getElementById('successCount').textContent = job.successfulPages || 0;
+            document.getElementById('failedCount').textContent = job.failedPages || 0;
+            document.getElementById('totalCount').textContent = job.totalPages || 0;
+            document.getElementById('duration').textContent = (job.durationSeconds || 0) + 's';
+
+            statsContainer.style.display = 'block';
+            resultsContainer.style.display = 'block';
+
+            // Display results
+            renderResults(currentResults);
+        }
+
+        function renderResults(results) {
+            const resultsList = document.getElementById('resultsList');
+            resultsList.innerHTML = '';
+
+            if (!results || results.length === 0) {
+                resultsList.innerHTML = '<div class="alert alert-info">No results found.</div>';
+                return;
+            }
+
+            results.forEach((result, index) => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item fade-in' + (result.error ? ' error' : '');
+                resultItem.id = `result-${index}`;
+                
+                // Format URLs for display
+                const shortUrl = result.url.length > 60 ? 
+                    result.url.substring(0, 60) + '...' : result.url;
+                
+                // Create details content (initially visible)
+                const detailsContent = createDetailsContent(result);
+                
+                resultItem.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="flex-grow-1">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <h6 class="mb-0" style="color: ${result.error ? '#dc3545' : '#28a745'}">
+                                    <i class="bi bi-${result.error ? 'exclamation-triangle' : 'check-circle'}"></i>
+                                    ${result.title || 'No Title'}
+                                </h6>
+                                <span class="badge-depth">Depth: ${result.depth || 0}</span>
+                                <span class="badge ${result.error ? 'bg-danger' : 'bg-success'}">
+                                    ${result.error ? 'Error' : 'HTTP ' + (result.statusCode || '200')}
+                                </span>
+                            </div>
+                            <small class="text-muted d-block mb-2" title="${result.url}">
+                                <i class="bi bi-link"></i> ${shortUrl}
+                            </small>
+                        </div>
+                        <button class="expand-btn" onclick="toggleDetails(${index})" title="Toggle details">
+                            <i class="bi bi-chevron-up"></i>
+                        </button>
+                    </div>
+                    <div class="details-section" id="details-${index}">
+                        ${detailsContent}
+                    </div>
+                `;
+
+                resultsList.appendChild(resultItem);
+            });
+        }
+
+        function createDetailsContent(result) {
+            const details = [];
+            
+            // Page Information
+            details.push(`
+                <div class="detail-section">
+                    <h6><i class="bi bi-info-circle"></i> Page Information</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-2"><strong>URL:</strong> 
+                                <a href="${result.url}" target="_blank" rel="noopener noreferrer">
+                                    ${result.url}
+                                </a>
+                            </p>
+                            <p class="mb-2"><strong>Content Type:</strong> ${result.contentType || 'N/A'}</p>
+                            <p class="mb-2"><strong>Content Length:</strong> ${formatBytes(result.contentLength || 0)}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-2"><strong>Status:</strong> ${result.statusCode || 'N/A'}</p>
+                            <p class="mb-2"><strong>Depth:</strong> ${result.depth || 0}</p>
+                            <p class="mb-0"><strong>Crawled At:</strong> ${new Date(result.crawledAt).toLocaleString()}</p>
+                        </div>
+                    </div>
+                </div>
+            `);
+
+            // Error Message (if any)
+            if (result.error) {
+                details.push(`
+                    <div class="detail-section">
+                        <h6><i class="bi bi-exclamation-triangle"></i> Error Details</h6>
+                        <div class="alert alert-danger">
+                            ${result.error}
+                        </div>
+                    </div>
+                `);
+            }
+
+            // Links
+            if (result.links && result.links.length > 0) {
+                const linksHtml = result.links.map(link => `
+                    <div class="link-item">
+                        <a href="${link}" target="_blank" rel="noopener noreferrer" title="${link}">
+                            <i class="bi bi-box-arrow-up-right me-1"></i>${link}
+                        </a>
+                    </div>
+                `).join('');
+                
+                details.push(`
+                    <div class="detail-section">
+                        <h6><i class="bi bi-link-45deg"></i> Links Found (${result.links.length})</h6>
+                        <div class="links-grid">
+                            ${linksHtml}
+                        </div>
+                    </div>
+                `);
+            }
+
+            // Images
+            if (result.images && result.images.length > 0) {
+                const imagesHtml = result.images.map(img => `
+                    <div class="image-item">
+                        <a href="${img}" target="_blank" rel="noopener noreferrer">
+                            <img src="${img}" alt="Crawled image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNGMEYwRjAiLz48cGF0aCBkPSJNNzUgNzVMMTI1IDEyNUwxMjUgNzVMNzUgMTI1WiIgZmlsbD0iI0QwRDREMCIvPjxwYXRoIGQ9Ik04MCA4MEwxMjAgODBMMTIwIDEyMEw4MCAxMjBaIiBmaWxsPSIjQ0FDQUNBIi8+PC9zdmc+'">
+                        </a>
+                        <div class="image-info">
+                            <a href="${img}" target="_blank" rel="noopener noreferrer" title="${img}">
+                                ${img.length > 50 ? img.substring(0, 50) + '...' : img}
+                            </a>
+                        </div>
+                    </div>
+                `).join('');
+                
+                details.push(`
+                    <div class="detail-section">
+                        <h6><i class="bi bi-image"></i> Images Found (${result.images.length})</h6>
+                        <div class="images-grid">
+                            ${imagesHtml}
+                        </div>
+                    </div>
+                `);
+            }
+
+            // Metadata
+            if (result.metadata && Object.keys(result.metadata).length > 0) {
+                const metadataHtml = Object.entries(result.metadata).map(([key, value]) => `
+                    <div class="metadata-item">
+                        <div class="metadata-key">${key}</div>
+                        <div class="metadata-value">${value || 'N/A'}</div>
+                    </div>
+                `).join('');
+                
+                details.push(`
+                    <div class="detail-section">
+                        <h6><i class="bi bi-tags"></i> Metadata</h6>
+                        <div class="metadata-grid">
+                            ${metadataHtml}
+                        </div>
+                    </div>
+                `);
+            }
+
+            return details.join('');
+        }
+
+        function toggleDetails(index) {
+            const detailsSection = document.getElementById(`details-${index}`);
+            const toggleBtn = detailsSection.closest('.result-item').querySelector('.expand-btn i');
+            
+            if (detailsSection.style.display === 'none') {
+                detailsSection.style.display = 'block';
+                toggleBtn.className = 'bi bi-chevron-up';
+            } else {
+                detailsSection.style.display = 'none';
+                toggleBtn.className = 'bi bi-chevron-down';
+            }
+        }
+
+        function toggleAllDetails(expand) {
+            const detailsSections = document.querySelectorAll('.details-section');
+            const toggleIcons = document.querySelectorAll('.expand-btn i');
+            
+            detailsSections.forEach(section => {
+                section.style.display = expand ? 'block' : 'none';
+            });
+            
+            toggleIcons.forEach(icon => {
+                icon.className = expand ? 'bi bi-chevron-up' : 'bi bi-chevron-down';
+            });
+            
+            allDetailsExpanded = expand;
+        }
+
+        function filterResults() {
+            const searchTerm = document.getElementById('searchFilter').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const depthFilter = document.getElementById('depthFilter').value;
+            
+            const filtered = currentResults.filter(result => {
+                // Search filter
+                const matchesSearch = !searchTerm || 
+                    result.url.toLowerCase().includes(searchTerm) ||
+                    (result.title && result.title.toLowerCase().includes(searchTerm));
+                
+                // Status filter
+                const matchesStatus = statusFilter === 'all' ||
+                    (statusFilter === 'success' && !result.error) ||
+                    (statusFilter === 'error' && result.error);
+                
+                // Depth filter
+                const matchesDepth = depthFilter === 'all' || 
+                    result.depth == depthFilter;
+                
+                return matchesSearch && matchesStatus && matchesDepth;
+            });
+            
+            renderResults(filtered);
+        }
+
+        // Event Listeners
+        document.getElementById('expandAllBtn').addEventListener('click', () => toggleAllDetails(true));
+        document.getElementById('collapseAllBtn').addEventListener('click', () => toggleAllDetails(false));
+        document.getElementById('searchFilter').addEventListener('input', filterResults);
+        document.getElementById('statusFilter').addEventListener('change', filterResults);
+        document.getElementById('depthFilter').addEventListener('change', filterResults);
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Open all external links in new tab
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a').forEach(link => {
+                if (link.hostname !== window.location.hostname) {
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

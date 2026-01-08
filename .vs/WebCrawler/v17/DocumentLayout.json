@@ -1,0 +1,241 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\suraj personal project\\MicroServices\\WebCrawler\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|d:\\suraj personal project\\microservices\\webcrawler\\webcrawler\\services\\webcrawlerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|solutionrelative:webcrawler\\services\\webcrawlerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|d:\\suraj personal project\\microservices\\webcrawler\\webcrawler\\services\\urlfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|solutionrelative:webcrawler\\services\\urlfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|d:\\suraj personal project\\microservices\\webcrawler\\webcrawler\\services\\crawlqueue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|solutionrelative:webcrawler\\services\\crawlqueue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|d:\\suraj personal project\\microservices\\webcrawler\\webcrawler\\models\\crawlresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|solutionrelative:webcrawler\\models\\crawlresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|d:\\suraj personal project\\microservices\\webcrawler\\webcrawler\\models\\crawlrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|solutionrelative:webcrawler\\models\\crawlrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|d:\\suraj personal project\\microservices\\webcrawler\\webcrawler\\models\\crawljob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|solutionrelative:webcrawler\\models\\crawljob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|d:\\suraj personal project\\microservices\\webcrawler\\webcrawler\\controllers\\webcrawlercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|solutionrelative:webcrawler\\controllers\\webcrawlercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|d:\\suraj personal project\\microservices\\webcrawler\\webcrawler\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|solutionrelative:webcrawler\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|d:\\suraj personal project\\microservices\\webcrawler\\webcrawler\\controllers\\crawlercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|solutionrelative:webcrawler\\controllers\\crawlercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|d:\\suraj personal project\\microservices\\webcrawler\\webcrawler\\configuration\\crawlersettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|solutionrelative:webcrawler\\configuration\\crawlersettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|d:\\suraj personal project\\microservices\\webcrawler\\webcrawler\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B0693660-D71F-4DD0-9AFA-5BBC13B18170}|WebCrawler\\WebCrawler.csproj|solutionrelative:webcrawler\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:2:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:3:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "WebCrawlerService.cs",
+              "DocumentMoniker": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Services\\WebCrawlerService.cs",
+              "RelativeDocumentMoniker": "WebCrawler\\Services\\WebCrawlerService.cs",
+              "ToolTip": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Services\\WebCrawlerService.cs",
+              "RelativeToolTip": "WebCrawler\\Services\\WebCrawlerService.cs",
+              "ViewState": "AgIAAPsAAAAAAAAAAAAqwCoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T05:54:59.018Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UrlFilter.cs",
+              "DocumentMoniker": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Services\\UrlFilter.cs",
+              "RelativeDocumentMoniker": "WebCrawler\\Services\\UrlFilter.cs",
+              "ToolTip": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Services\\UrlFilter.cs",
+              "RelativeToolTip": "WebCrawler\\Services\\UrlFilter.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAqwGYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T05:54:16.459Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CrawlQueue.cs",
+              "DocumentMoniker": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Services\\CrawlQueue.cs",
+              "RelativeDocumentMoniker": "WebCrawler\\Services\\CrawlQueue.cs",
+              "ToolTip": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Services\\CrawlQueue.cs",
+              "RelativeToolTip": "WebCrawler\\Services\\CrawlQueue.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T05:53:36.45Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CrawlResult.cs",
+              "DocumentMoniker": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Models\\CrawlResult.cs",
+              "RelativeDocumentMoniker": "WebCrawler\\Models\\CrawlResult.cs",
+              "ToolTip": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Models\\CrawlResult.cs",
+              "RelativeToolTip": "WebCrawler\\Models\\CrawlResult.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAQwEUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T05:53:12.006Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CrawlRequest.cs",
+              "DocumentMoniker": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Models\\CrawlRequest.cs",
+              "RelativeDocumentMoniker": "WebCrawler\\Models\\CrawlRequest.cs",
+              "ToolTip": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Models\\CrawlRequest.cs",
+              "RelativeToolTip": "WebCrawler\\Models\\CrawlRequest.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAYwCwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T05:52:45.322Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CrawlJob.cs",
+              "DocumentMoniker": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Models\\CrawlJob.cs",
+              "RelativeDocumentMoniker": "WebCrawler\\Models\\CrawlJob.cs",
+              "ToolTip": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Models\\CrawlJob.cs",
+              "RelativeToolTip": "WebCrawler\\Models\\CrawlJob.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T05:52:12.099Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "WebCrawlerController.cs",
+              "DocumentMoniker": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Controllers\\WebCrawlerController.cs",
+              "RelativeDocumentMoniker": "WebCrawler\\Controllers\\WebCrawlerController.cs",
+              "ToolTip": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Controllers\\WebCrawlerController.cs",
+              "RelativeToolTip": "WebCrawler\\Controllers\\WebCrawlerController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T05:52:08.669Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "WeatherForecastController.cs",
+              "DocumentMoniker": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Controllers\\WeatherForecastController.cs",
+              "RelativeDocumentMoniker": "WebCrawler\\Controllers\\WeatherForecastController.cs",
+              "ToolTip": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Controllers\\WeatherForecastController.cs",
+              "RelativeToolTip": "WebCrawler\\Controllers\\WeatherForecastController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T05:52:07.139Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CrawlerController.cs",
+              "DocumentMoniker": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Controllers\\CrawlerController.cs",
+              "RelativeDocumentMoniker": "WebCrawler\\Controllers\\CrawlerController.cs",
+              "ToolTip": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Controllers\\CrawlerController.cs",
+              "RelativeToolTip": "WebCrawler\\Controllers\\CrawlerController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T05:52:03.932Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\appsettings.json",
+              "RelativeDocumentMoniker": "WebCrawler\\appsettings.json",
+              "ToolTip": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\appsettings.json",
+              "RelativeToolTip": "WebCrawler\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-08T05:51:08.078Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CrawlerSettings.cs",
+              "DocumentMoniker": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Configuration\\CrawlerSettings.cs",
+              "RelativeDocumentMoniker": "WebCrawler\\Configuration\\CrawlerSettings.cs",
+              "ToolTip": "D:\\suraj personal project\\MicroServices\\WebCrawler\\WebCrawler\\Configuration\\CrawlerSettings.cs",
+              "RelativeToolTip": "WebCrawler\\Configuration\\CrawlerSettings.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAYwDkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T05:51:05.148Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 800,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
